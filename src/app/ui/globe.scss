@@ -1,0 +1,112 @@
+:host {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+h2 {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 650;
+}
+.globe {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.globe > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.35s;
+}
+canvas {
+  opacity: 0;
+  cursor: grab;
+  /* Sideways turns the globe, up and down still scrolls the page. */
+  touch-action: pan-y;
+}
+canvas.on {
+  opacity: 1;
+}
+canvas.over {
+  cursor: pointer;
+}
+canvas:active {
+  cursor: grabbing;
+}
+img.off {
+  opacity: 0;
+}
+.list > p {
+  color: var(--muted);
+  font-size: 13px;
+}
+/* One grid for the whole list, so that the numbers line up. */
+ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: 12px;
+  margin: 6px 0;
+  padding: 0;
+  list-style: none;
+}
+li + li {
+  border-top: 1px solid var(--line);
+}
+li,
+li a {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+li a {
+  align-items: baseline;
+  margin: 0 -8px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+li a:hover {
+  background: var(--accent-wash);
+}
+.name {
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.value {
+  text-align: right;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.note {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+  white-space: nowrap;
+}
+.none {
+  display: block;
+  padding: 8px 0;
+}
+
+/* Wide enough for the list to sit next to the globe. */
+@media (min-width: 760px) {
+  :host {
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 1fr);
+    align-items: center;
+    column-gap: 28px;
+  }
+}

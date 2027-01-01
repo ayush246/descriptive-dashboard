@@ -34,6 +34,8 @@ yarn-error.log
 .sass-cache/
 /connect.lock
 /coverage
+/blender/out
+__pycache__/
 /libpeerconnection.log
 testem.log
 /typings

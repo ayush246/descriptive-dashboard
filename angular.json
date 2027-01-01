@@ -30,12 +30,15 @@
               }
             ],
             "styles": [
+              "@fontsource-variable/ibm-plex-sans/index.css",
+              "@fontsource-variable/archivo/wght.css",
               "src/styles.scss"
             ],
+            "allowedCommonJsDependencies": ["papaparse"],
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": []
+              "allowedHosts": ["localhost", "127.0.0.1"]
             },
             "ssr": {
               "entry": "src/server.ts"
@@ -46,12 +49,12 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
+                  "maximumWarning": "700kB",
                   "maximumError": "1MB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
+                  "maximumWarning": "7kB",
                   "maximumError": "8kB"
                 }
               ],

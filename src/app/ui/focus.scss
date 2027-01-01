@@ -1,0 +1,78 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 12px 24px;
+  border-bottom: 1px solid var(--line);
+}
+h2[mat-dialog-title] {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+mat-dialog-content {
+  flex: 1;
+  padding-top: 18px !important;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(280px, 34%);
+  gap: 0 28px;
+  max-height: none;
+  min-height: 0;
+  color: var(--ink);
+}
+.chart:only-of-type {
+  grid-column: 1;
+}
+section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+section app-widget-view {
+  flex: 1;
+}
+h3 {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.related {
+  grid-column: 1 / -1;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.related > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+article {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 4px;
+}
+.related p {
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  mat-dialog-content {
+    display: block;
+  }
+  .chart {
+    display: block;
+    height: 320px;
+  }
+  section {
+    margin-top: 20px;
+  }
+}

@@ -1,0 +1,165 @@
+<div class="mast">
+  <header class="head">
+    <div class="name">
+      <app-art class="tile" [name]="id()" />
+      <div>
+        <h1>{{ name() }}</h1>
+        @if (store.credit(); as c) {
+          @if (ready()) {
+            <p>
+              Source: <a [href]="c.url" target="_blank" rel="noopener">{{ c.text }}</a>
+            </p>
+          }
+        }
+      </div>
+    </div>
+    @if (ready()) {
+      @if (store.live(); as live) {
+        <span class="live" [class.on]="live.state === 'live' && !store.paused()">
+          <span class="dot"></span>
+          @if (live.state !== 'live') {
+            Reconnecting…
+          } @else if (store.paused()) {
+            Paused
+          } @else {
+            Live, {{ live.rate < 10 ? live.rate.toFixed(1) : live.rate.toFixed(0) }} a second
+          }
+        </span>
+        <button
+          matIconButton
+          type="button"
+          [attr.aria-label]="store.paused() ? 'Resume' : 'Pause'"
+          [matTooltip]="store.paused() ? 'Resume' : 'Pause'"
+          (click)="store.paused.set(!store.paused())"
+        >
+          <app-icon [name]="store.paused() ? 'play' : 'pause'" />
+        </button>
+      }
+      <button
+        type="button"
+        [matButton]="store.editing() ? 'filled' : 'outlined'"
+        (click)="store.editing.set(!store.editing())"
+      >
+        <app-icon matButtonIcon [name]="store.editing() ? 'check' : 'layout'" />{{
+          store.editing() ? 'Done' : 'Customize'
+        }}
+      </button>
+      <button
+        matButton="outlined"
+        type="button"
+        class="toggle"
+        [attr.aria-expanded]="store.panelOpen()"
+        (click)="store.panelOpen.set(!store.panelOpen())"
+      >
+        <app-icon matButtonIcon name="bulb" />Insights
+      </button>
+      <button matIconButton type="button" aria-label="More" [matMenuTriggerFor]="more">
+        <app-icon name="more" />
+      </button>
+      <mat-menu #more="matMenu">
+        <button mat-menu-item type="button" (click)="shell.newChart()">Add a chart</button>
+        <button mat-menu-item type="button" (click)="store.addBoard()">New board</button>
+        <button mat-menu-item type="button" (click)="shell.measures()">Data and measures</button>
+      </mat-menu>
+    }
+  </header>
+
+  @if (ready()) {
+    <div class="tabs">
+      <nav mat-tab-nav-bar aria-label="Boards" mat-stretch-tabs="false" [tabPanel]="panel">
+        @for (b of store.boards(); track b.id) {
+          <button
+            mat-tab-link
+            type="button"
+            [active]="b.id === store.board().id"
+            (click)="store.boardId.set(b.id)"
+          >
+            {{ b.name }}
+          </button>
+        }
+      </nav>
+      <button
+        matIconButton
+        type="button"
+        aria-label="New board"
+        matTooltip="New board"
+        (click)="store.addBoard()"
+      >
+        <app-icon name="plus" />
+      </button>
+    </div>
+  }
+</div>
+
+<mat-tab-nav-panel #panel class="page">
+  @if (ready()) {
+    @if (store.editing()) {
+      <div class="customize">
+        <label
+          >Board name
+          <input type="text" [value]="store.board().name" (change)="rename($event)" />
+        </label>
+        <button matButton="outlined" type="button" (click)="shell.newChart()">
+          <app-icon matButtonIcon name="plus" />Add a chart
+        </button>
+        <button matButton type="button" (click)="store.resetBoard()">Use suggested charts</button>
+        @if (store.boards().length > 1) {
+          <button matButton type="button" (click)="store.deleteBoard()">Delete board</button>
+        }
+        <p>
+          Drag charts to move them, pull their edges to resize. With the keyboard: focus a chart,
+          press Space, then use the arrow keys (Shift and Space to resize).
+        </p>
+      </div>
+    }
+
+    <app-toolbar />
+
+    <section class="brief panel deep" aria-label="Summary">
+      <h2>{{ store.headline() }}</h2>
+      <div>
+        @if (bad(); as n) {
+          <button type="button" class="tone bad" (click)="open('insights')">
+            <app-icon name="alert" />{{ n }} {{ n === 1 ? 'needs' : 'need' }} attention
+          </button>
+        }
+        @if (good(); as n) {
+          <button type="button" class="tone good" (click)="open('insights')">
+            <app-icon name="check" />{{ n }} going well
+          </button>
+        }
+        <button type="button" class="tone" (click)="open('actions')">
+          <app-icon name="tasks" />{{ store.openActions() }} open
+          {{ store.openActions() === 1 ? 'action' : 'actions' }}
+        </button>
+      </div>
+    </section>
+
+    <app-board />
+  } @else if (store.failed()) {
+    <div class="state panel" role="alert">
+      <app-icon name="alert" />
+      <h2>{{ name() }} could not be opened</h2>
+      <p>{{ store.failed() }}</p>
+      <div>
+        <button matButton="filled" type="button" (click)="store.openDataset(id())">
+          Try again
+        </button>
+        <a matButton="outlined" routerLink="/">Go to the overview</a>
+      </div>
+    </div>
+  } @else {
+    <div class="state panel" role="status">
+      <mat-progress-bar mode="indeterminate" aria-label="Loading" />
+      <app-art [name]="id()" />
+      <h2>Opening {{ name() }}</h2>
+      <p>
+        {{
+          id().startsWith('live-')
+            ? 'Connecting and collecting the first events. This can take a few seconds.'
+            : 'Fetching and analysing the data.'
+        }}
+      </p>
+    </div>
+  }
+</mat-tab-nav-panel>

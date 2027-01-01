@@ -1,0 +1,103 @@
+:host {
+  container-type: inline-size;
+  display: grid;
+  gap: 8px;
+}
+.title {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+h3 {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+h3.done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.title button {
+  margin: -6px -8px -6px 0;
+  color: var(--muted);
+  --mat-icon-button-state-layer-size: 32px;
+}
+p {
+  color: var(--muted);
+  font-size: 13px;
+}
+dl {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--sunk);
+}
+dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  margin: 0;
+  font-weight: 600;
+}
+dd span {
+  color: var(--muted);
+  font-weight: 400;
+}
+dd app-icon {
+  color: var(--muted);
+  font-size: 14px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+label:first-child {
+  grid-column: 1 / -1;
+}
+label {
+  display: grid;
+  gap: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+label.late {
+  color: var(--bad);
+  font-weight: 600;
+}
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+input:hover,
+select:hover {
+  border-color: var(--axis);
+}
+input::placeholder {
+  color: var(--muted);
+}
+/* Wide enough for all three next to each other. */
+@container (min-width: 310px) {
+  .fields {
+    grid-template-columns: 1fr 0.85fr 1.1fr;
+  }
+  label:first-child {
+    grid-column: auto;
+  }
+}

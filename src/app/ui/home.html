@@ -1,0 +1,286 @@
+<header class="mast head">
+  <div>
+    <h1>Overview</h1>
+    <p>{{ summary() }}</p>
+  </div>
+  <button matButton="filled" type="button" (click)="shell.pickFile()">
+    <app-icon matButtonIcon name="upload" />Import your data
+  </button>
+</header>
+
+<div class="page">
+  <dl class="figures">
+    <div class="panel deep">
+      <dt>Feeds connected</dt>
+      <dd>
+        {{ hub.ready() }}<small> of {{ hub.count }}</small>
+      </dd>
+      <dd class="meter" aria-hidden="true">
+        @for (f of previews(); track f.source.id) {
+          <span [class]="f.preview.state"></span>
+        }
+      </dd>
+    </div>
+    <div class="panel deep">
+      <dt>Need attention</dt>
+      <dd>{{ attention().length }}</dd>
+      <dd class="note">
+        {{ attention().length ? 'Listed below' : 'No findings to follow up' }}
+      </dd>
+    </div>
+    <div class="panel deep">
+      <dt>Events a second</dt>
+      <dd>{{ rate(hub.rate()) }}</dd>
+      @if (spark(rates()); as line) {
+        <dd class="line" aria-hidden="true">
+          <svg viewBox="1 0 98 40" preserveAspectRatio="none">
+            <path class="area" [attr.d]="spark(rates(), true)" />
+            <path [attr.d]="line" />
+          </svg>
+        </dd>
+      } @else {
+        <dd class="note">Across {{ streams }} live streams</dd>
+      }
+    </div>
+    <div class="panel deep">
+      <dt>Open actions</dt>
+      <dd>{{ store.allOpen() }}</dd>
+      <dd class="note"><a routerLink="/actions">Go to actions</a></dd>
+    </div>
+  </dl>
+
+  <div class="now">
+    <section class="panel" aria-labelledby="attention">
+      <h2 id="attention">
+        Needs attention
+        @if (attention().length) {
+          <span class="badge">{{ attention().length }}</span>
+        }
+      </h2>
+      @if (attention().length) {
+        <ul class="quiet-scroll">
+          @for (f of attention(); track f.source.id) {
+            <li>
+              <a [routerLink]="['/d', f.source.id]">
+                <app-art class="tile" [name]="f.source.id" />
+                <span class="what">
+                  <span class="where"><app-icon name="alert" />{{ f.source.name }}</span>
+                  <strong>{{ f.preview.finding!.title }}</strong>
+                  <span class="detail">{{ f.preview.finding!.detail }}</span>
+                </span>
+                <app-icon class="go" name="go" />
+              </a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="calm">
+          <app-art name="tasks" />
+          <p>
+            {{
+              waiting()
+                ? 'Nothing so far. Feeds are still coming in.'
+                : 'Nothing needs you right now. Findings appear here as the feeds move.'
+            }}
+          </p>
+        </div>
+      }
+    </section>
+    <app-globe class="deep" role="region" aria-labelledby="places" />
+  </div>
+
+  <section aria-labelledby="feeds">
+    <div class="bar">
+      <h2 id="feeds">Feeds</h2>
+      <mat-button-toggle-group
+        aria-label="Feeds to show"
+        hideSingleSelectionIndicator
+        [value]="show()"
+        (change)="show.set($event.value)"
+      >
+        <mat-button-toggle value="all">All</mat-button-toggle>
+        <mat-button-toggle value="live">Streaming</mat-button-toggle>
+        <mat-button-toggle value="daily">Daily</mat-button-toggle>
+      </mat-button-toggle-group>
+      @if (!narrow()) {
+        <mat-button-toggle-group
+          aria-label="Layout"
+          hideSingleSelectionIndicator
+          [value]="view()"
+          (change)="view.set($event.value)"
+        >
+          <mat-button-toggle value="table" aria-label="Table"
+            ><app-icon name="table"
+          /></mat-button-toggle>
+          <mat-button-toggle value="cards" aria-label="Cards"
+            ><app-icon name="heat"
+          /></mat-button-toggle>
+        </mat-button-toggle-group>
+      }
+    </div>
+    @if (view() === 'cards' || narrow()) {
+      <div class="grid">
+        @for (f of cards(); track f.source.id) {
+          <ng-container [ngTemplateOutlet]="card" [ngTemplateOutletContext]="{ $implicit: f }" />
+        }
+      </div>
+    } @else {
+      <div class="panel table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Feed</th>
+              <th scope="col">Status</th>
+              <th scope="col">Main measure</th>
+              <th scope="col">On the period before</th>
+              <th scope="col">Trend</th>
+              <th scope="col">Top finding</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (f of cards(); track f.source.id) {
+              @let p = hub.preview(f.source.id);
+              <tr [attr.aria-busy]="p.state === 'loading'">
+                <th scope="row">
+                  <a [routerLink]="['/d', f.source.id]"
+                    ><app-art class="tile" [name]="f.source.id" />{{ f.source.name }}</a
+                  >
+                </th>
+                <td class="status">
+                  @if (p.state === 'failed') {
+                    <app-icon class="bad" name="alert" />No answer
+                  } @else if (p.state === 'loading') {
+                    <span class="dot idle"></span>Connecting
+                  } @else if (f.live) {
+                    <span class="dot"></span>Live, {{ rate(p.rate) }} a second
+                  } @else {
+                    <app-icon name="check" />Up to date
+                  }
+                </td>
+                @if (p.state === 'ready') {
+                  <td>
+                    <strong>{{ p.value }}</strong><small>{{ p.label }}</small>
+                  </td>
+                  <td>
+                    @if (p.change; as c) {
+                      <app-delta [change]="c" />
+                    } @else {
+                      <span class="muted">None yet</span>
+                    }
+                  </td>
+                  <td class="trend">
+                    <svg viewBox="1 0 98 40" preserveAspectRatio="none" aria-hidden="true">
+                      <path class="area" [attr.d]="spark(p.trend, true)" />
+                      <path [attr.d]="spark(p.trend)" />
+                    </svg>
+                  </td>
+                  <td class="finding">
+                    <div>
+                      @if (p.finding; as finding) {
+                        <app-icon [name]="sign(finding.tone)" [class]="finding.tone" /><span>{{
+                          finding.title
+                        }}</span>
+                      } @else {
+                        <app-icon name="check" /><span>Nothing stands out</span>
+                      }
+                    </div>
+                  </td>
+                } @else if (p.state === 'loading') {
+                  <td colspan="4">
+                    <span class="bone" aria-hidden="true"></span>
+                  </td>
+                } @else {
+                  <td colspan="4">
+                    <span class="muted">{{ f.source.credit.text }} did not answer.</span>
+                    <button matButton type="button" class="again" (click)="hub.retry(f.source.id)">
+                      Try again
+                    </button>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+
+  <section aria-labelledby="own">
+    <h2 id="own">Your data</h2>
+    <ul class="own panel">
+      <li>
+        <a [routerLink]="['/d', 'sample']"><app-art class="tile" name="sample" />Sample shop</a>
+        <span>Made-up data to try things out</span>
+      </li>
+      @for (d of store.imported(); track d.id) {
+        <li>
+          <a [routerLink]="['/d', d.id]"><app-art class="tile" name="file" />{{ d.name }}</a>
+          @if (confirming() === d.id) {
+            <span>Delete it with its boards and actions?</span>
+            <button matButton type="button" (click)="remove(d.id)">Delete</button>
+            <button matButton type="button" (click)="confirming.set('')">Keep</button>
+          } @else {
+            <span>{{ d.rows.toLocaleString('en-US') }} rows</span>
+            <button
+              matIconButton
+              type="button"
+              matTooltip="Delete"
+              [attr.aria-label]="'Delete ' + d.name"
+              (click)="confirming.set(d.id)"
+            >
+              <app-icon name="trash" />
+            </button>
+          }
+        </li>
+      }
+      <li class="hint">
+        Drop a CSV, Excel or JSON file anywhere in this window. It stays in your browser.
+      </li>
+    </ul>
+  </section>
+</div>
+
+<ng-template #card let-f>
+  @let p = hub.preview(f.source.id);
+  <article class="panel" [attr.aria-busy]="p.state === 'loading'">
+    <header>
+      <app-art class="tile" [name]="f.source.id" />
+      <h3>
+        <a [routerLink]="['/d', f.source.id]">{{ f.source.name }}</a>
+      </h3>
+      @if (f.live && p.state === 'ready') {
+        <span class="rate"><span class="dot"></span>{{ rate(p.rate) }} a second</span>
+      }
+    </header>
+    @if (p.state === 'ready') {
+      <p class="label">{{ p.label }}</p>
+      <p class="value">{{ p.value }}</p>
+      <p class="change">
+        @if (p.change; as c) {
+          <app-delta [change]="c" /> on the period before
+        } @else {
+          No earlier period to compare with yet
+        }
+      </p>
+      <p class="finding">
+        @if (p.finding; as finding) {
+          <app-icon [name]="sign(finding.tone)" [class]="finding.tone" />{{ finding.title }}
+        } @else {
+          <app-icon name="check" />Nothing stands out
+        }
+      </p>
+      <svg viewBox="1 0 98 40" preserveAspectRatio="none" aria-hidden="true">
+        <path class="area" [attr.d]="spark(p.trend, true)" />
+        <path [attr.d]="spark(p.trend)" />
+      </svg>
+    } @else if (p.state === 'loading') {
+      <div class="ghost" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="wait">{{ f.live ? 'Collecting the first events…' : 'Fetching the data…' }}</p>
+    } @else {
+      <p class="wait failed">{{ f.source.credit.text }} did not answer.</p>
+      <button matButton="outlined" type="button" class="again" (click)="hub.retry(f.source.id)">
+        <app-icon matButtonIcon name="refresh" />Try again
+      </button>
+    }
+  </article>
+</ng-template>

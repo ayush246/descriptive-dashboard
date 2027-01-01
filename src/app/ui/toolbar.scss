@@ -1,0 +1,62 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 12px var(--gutter);
+  background: var(--page);
+}
+/* The filters stay in view, because they apply to everything below. */
+@media (min-width: 900px) {
+  :host {
+    position: sticky;
+    z-index: 5;
+    top: 56px;
+  }
+}
+input,
+.pick {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--axis);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.pick {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  max-width: 230px;
+  --mat-select-placeholder-text-color: var(--ink);
+}
+.pick ::ng-deep .mat-mdc-select-arrow-wrapper {
+  padding-left: 8px;
+}
+.pick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pick.on {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+p {
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 480px) {
+  mat-button-toggle {
+    font-size: 13px;
+  }
+  mat-button-toggle ::ng-deep .mat-button-toggle-label-content {
+    padding: 0 7px;
+  }
+}
+@media (max-width: 380px) {
+  mat-button-toggle ::ng-deep .mat-button-toggle-label-content {
+    padding: 0 5px;
+  }
+}

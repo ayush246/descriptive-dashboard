@@ -1,0 +1,154 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+p {
+  margin: 0;
+}
+.caption {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 8px;
+  text-wrap: pretty;
+}
+.chart {
+  flex: 1;
+  min-height: 0;
+}
+.empty {
+  margin: auto;
+  max-width: 34ch;
+  text-align: center;
+  color: var(--muted);
+}
+.note {
+  white-space: pre-wrap;
+  overflow: auto;
+  line-height: 1.5;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.value {
+  white-space: nowrap;
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+app-delta {
+  margin-top: 3px;
+}
+.before {
+  font-size: 12px;
+  color: var(--muted);
+}
+/* The trend fills what is left, up to the edges of its card. */
+.spark {
+  flex: 1 1 0;
+  min-height: 0;
+  width: calc(100% + 2 * var(--bleed, 0px));
+  max-height: 96px;
+  margin: auto calc(-1 * var(--bleed, 0px)) -14px;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.spark path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.spark path.area {
+  fill: url(#fade);
+  stroke: none;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  container-type: inline-size;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th,
+td {
+  padding: 7px 8px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+th:first-child {
+  text-align: left;
+  padding-left: 0;
+  font-weight: 500;
+}
+@container (max-width: 340px) {
+  th,
+  td {
+    padding-inline: 4px;
+  }
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 500;
+}
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--axis);
+  text-underline-offset: 3px;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+.rail {
+  display: block;
+  height: 5px;
+  min-width: 48px;
+  margin-top: 5px;
+  border-radius: 3px;
+  background: var(--sunk);
+}
+.rail span {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+tbody tr:hover > * {
+  background: var(--sunk);
+}
+tbody tr:hover .rail {
+  background: var(--line);
+}
+td.good {
+  color: var(--good);
+  font-weight: 600;
+}
+td.bad {
+  color: var(--bad);
+  font-weight: 600;
+}

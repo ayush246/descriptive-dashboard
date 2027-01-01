@@ -1,1 +1,406 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+:root {
+  color-scheme: light;
+  --display: 'Archivo Variable', 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --page: #f4f6fa;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --sunk: #f1f4f9;
+  --ink: #0f1830;
+  --muted: #56607a;
+  --line: #e1e6ef;
+  --axis: #c0c8d8;
+  --accent: #257de0;
+  /* For text and filled buttons, where the chart blue is too light to read. */
+  --accent-ink: #1a49c2;
+  --on-accent: #ffffff;
+  --accent-wash: #e9effd;
+  --good: #006c10;
+  --good-wash: #e3f4e6;
+  --bad: #b3201f;
+  --bad-wash: #fdeae7;
+  --lift: 0 1px 2px rgb(15 24 48 / 0.05);
+  --shadow: 0 12px 32px rgb(15 24 48 / 0.18);
+  --radius: 10px;
+
+  /* Dark: the navigation, and the cards that carry the headline (key figures, world, summary).
+     Charts, tables, lists and forms stay on light cards. */
+  --frame: #0e1733;
+  --frame-muted: #a3aecb;
+  --flame: #ffa45c;
+
+  --thumb: #8a95ae;
+  --thumb-over: var(--muted);
+}
+
+/* On the dark parts, the same names mean colours that work there. */
+.deep {
+  color-scheme: dark;
+  --surface: transparent;
+  --sunk: rgb(255 255 255 / 0.1);
+  --ink: #ffffff;
+  --muted: var(--frame-muted);
+  --line: rgb(255 255 255 / 0.13);
+  --axis: rgb(255 255 255 / 0.3);
+  --accent: #8fb6ff;
+  --accent-ink: #ffffff;
+  --on-accent: var(--frame);
+  --accent-wash: rgb(255 255 255 / 0.14);
+  --good: #8fe39a;
+  --bad: #ffb9a6;
+  --good-wash: var(--sunk);
+  --bad-wash: var(--sunk);
+  --thumb: rgb(255 255 255 / 0.36);
+  --thumb-over: rgb(255 255 255 / 0.6);
+  background: var(--frame);
+  color: var(--ink);
+}
+
+html {
+  @include mat.theme(
+    (
+      color: mat.$azure-palette,
+      typography: 'IBM Plex Sans Variable',
+      density: -2,
+    )
+  );
+}
+
+/* Repeated on the dark parts, where the names above have other values. */
+html,
+.deep {
+  @include mat.theme-overrides(
+    (
+      primary: var(--accent-ink),
+      on-primary: var(--on-accent),
+      background: var(--page),
+      on-background: var(--ink),
+      surface: var(--surface),
+      surface-container-lowest: var(--surface),
+      surface-container-low: var(--surface),
+      surface-container: var(--raised),
+      surface-container-high: var(--raised),
+      surface-container-highest: var(--raised),
+      on-surface: var(--ink),
+      on-surface-variant: var(--muted),
+      outline: var(--axis),
+      outline-variant: var(--line),
+      secondary-container: var(--accent-wash),
+      on-secondary-container: var(--accent-ink),
+      corner-full: 8px,
+      corner-extra-large: 12px,
+      corner-large: 12px,
+      corner-extra-small: 8px,
+      body-large-size: 0.875rem,
+      body-large-tracking: 0,
+      body-medium-tracking: 0,
+      body-small-tracking: 0,
+      label-large-tracking: 0,
+      headline-small-size: 1.125rem,
+      headline-small-weight: 650,
+    )
+  );
+  @include mat.dialog-overrides(
+    (
+      supporting-text-color: var(--ink),
+    )
+  );
+  @include mat.button-toggle-overrides(
+    (
+      height: 34px,
+      shape: 8px,
+      divider-color: var(--axis),
+      background-color: var(--surface),
+      text-color: var(--ink),
+      selected-state-background-color: var(--accent-wash),
+      selected-state-text-color: var(--accent-ink),
+      label-text-size: 14px,
+    )
+  );
+  @include mat.sidenav-overrides(
+    (
+      container-shape: 0,
+      container-text-color: var(--ink),
+    )
+  );
+  @include mat.button-overrides(
+    (
+      text-label-text-tracking: 0,
+      filled-label-text-tracking: 0,
+      outlined-label-text-tracking: 0,
+      outlined-label-text-color: var(--ink),
+      outlined-outline-color: var(--axis),
+      text-horizontal-padding: 12px,
+      outlined-horizontal-padding: 14px,
+      filled-horizontal-padding: 16px,
+    )
+  );
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    14px/1.5 'IBM Plex Sans Variable',
+    system-ui,
+    'Segoe UI',
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+a {
+  color: var(--accent-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+app-icon {
+  font-size: 18px;
+}
+/* Material only spaces its own icons. */
+app-icon[matButtonIcon] {
+  flex: none;
+  margin: 0 8px 0 -2px;
+  font-size: 17px;
+}
+.mat-mdc-icon-button app-icon svg {
+  width: 18px;
+  height: 18px;
+}
+.mat-mdc-form-field {
+  font-size: 14px;
+}
+.mat-mdc-tooltip {
+  font-size: 12px;
+}
+
+/* The head of a page: what it is, and what can be done with it. */
+.mast {
+  padding: 18px var(--gutter);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.page {
+  padding: 20px var(--gutter) 40px;
+}
+.mast,
+.page {
+  --gutter: max(24px, (100cqw - 1600px) / 2);
+}
+main {
+  container-type: inline-size;
+}
+@media (max-width: 600px) {
+  .mast,
+  .page {
+    --gutter: 14px;
+  }
+}
+h1 {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+}
+.panel.deep {
+  border-color: transparent;
+  background: var(--frame);
+}
+
+/* A status always has an icon and a word. The colour only helps. */
+.tone {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--muted);
+  background: var(--sunk);
+}
+.tone app-icon {
+  font-size: 14px;
+}
+.tone.bad {
+  color: var(--bad);
+  background: var(--bad-wash);
+}
+.tone.good {
+  color: var(--good);
+  background: var(--good-wash);
+}
+.up-good,
+.delta.good {
+  color: var(--good);
+}
+.delta.bad {
+  color: var(--bad);
+}
+.delta.neutral {
+  color: var(--muted);
+}
+
+/* A small picture of a dataset, as a tile. */
+app-art.tile {
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--sunk);
+}
+
+/* Dialogs: a head and a foot that stay, with the content between them. */
+.mat-mdc-dialog-container .mat-mdc-dialog-title {
+  padding: 14px 24px;
+  font-family: var(--display);
+}
+.mat-mdc-dialog-container .mat-mdc-dialog-title::before {
+  display: none;
+}
+.mat-mdc-dialog-container .mat-mdc-dialog-title + .mat-mdc-dialog-content {
+  /* Material sets this with a stronger selector. */
+  padding: 20px 24px !important;
+  border-top: 1px solid var(--line);
+}
+.mat-mdc-dialog-container .mat-mdc-dialog-actions {
+  padding: 12px 24px;
+  border-top: 1px solid var(--line);
+  background: var(--sunk);
+}
+
+/* The chart tooltip lives outside Angular, so its styles cannot be scoped. */
+.tip {
+  position: fixed;
+  z-index: 1100;
+  display: none;
+  gap: 4px;
+  max-width: 280px;
+  padding: 10px 12px;
+  background: var(--raised);
+  border: 1px solid var(--axis);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  pointer-events: none;
+}
+.tip-title {
+  color: var(--muted);
+  font-size: 12px;
+}
+.tip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tip-key {
+  flex: none;
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+}
+.tip-value {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.tip-name {
+  color: var(--muted);
+}
+
+gridster.display-grid .gridster-column,
+gridster.display-grid .gridster-row {
+  border-color: var(--line) !important;
+}
+gridster-preview {
+  background: var(--accent-wash) !important;
+  border-radius: var(--radius);
+}
+
+/* Scrollbars: slim, rounded, no arrows. Only where something scrolls. Touch screens keep their own. */
+@media (hover: hover) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    background: transparent;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    min-height: 40px;
+    min-width: 40px;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    background: var(--thumb) padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--thumb-over);
+  }
+
+  .mat-sidenav-content::-webkit-scrollbar {
+    background: var(--surface);
+  }
+
+  /* Side areas show theirs only while the pointer or keyboard focus is in them. */
+  .mat-drawer-inner-container:not(:hover, :has(:focus-visible)),
+  .quiet-scroll:not(:hover, :has(:focus-visible)) {
+    --thumb: transparent;
+  }
+  /* Their bar starts below the fixed head, and the line under the head runs on above it. */
+  .mat-drawer-inner-container::-webkit-scrollbar {
+    background: linear-gradient(var(--line), var(--line)) 0 55px / 100% 1px no-repeat;
+  }
+  .nav .mat-drawer-inner-container::-webkit-scrollbar {
+    background:
+      linear-gradient(var(--line), var(--line)) 0 55px / 100% 1px no-repeat,
+      linear-gradient(var(--line), var(--line)) 0 calc(100% - 43px) / 100% 1px no-repeat;
+  }
+  .mat-drawer-inner-container::-webkit-scrollbar-track {
+    margin-top: 58px;
+  }
+}
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--thumb) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

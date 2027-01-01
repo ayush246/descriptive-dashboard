@@ -1,0 +1,106 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+gridster {
+  background: none;
+  overflow: visible !important;
+}
+gridster-item {
+  background: none;
+  overflow: visible;
+  border-radius: var(--radius);
+}
+gridster-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  --bleed: 16px;
+  padding: 12px 16px 14px;
+}
+article.editing {
+  cursor: grab;
+  border-color: var(--axis);
+}
+header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  margin-bottom: 4px;
+}
+h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.grip {
+  color: var(--muted);
+}
+.tools {
+  position: absolute;
+  top: -4px;
+  right: -10px;
+  display: flex;
+  border-radius: 8px;
+  background: var(--surface);
+  --mat-icon-button-state-layer-size: 32px;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+article:hover .tools,
+article:focus-within .tools,
+.tools:has([aria-expanded='true']),
+article.editing .tools {
+  opacity: 1;
+}
+@media (hover: none) {
+  .tools {
+    position: static;
+    margin: -4px -10px -4px 0;
+    opacity: 1;
+  }
+}
+.body {
+  flex: 1;
+  min-height: 0;
+}
+.editing .body {
+  pointer-events: none;
+}
+.blank {
+  padding: 48px 24px 64px;
+  text-align: center;
+}
+.blank app-art {
+  width: 144px;
+  height: 144px;
+  margin: 0 auto 12px;
+}
+.blank h2 {
+  font-size: 18px;
+  white-space: normal;
+}
+.blank p {
+  margin: 8px 0 20px;
+  color: var(--muted);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.tools button {
+  color: var(--muted);
+}
